@@ -25,6 +25,7 @@ def test_index_url():
 def test_profile_url():
     assert reverse('profiles:profile', kwargs={'username': 'alice'}) == '/profiles/alice/'
 
+
 def test_index_view(client, profile_obj):
     response = client.get(reverse('profiles:index'))
     assert response.status_code == 200

@@ -1,3 +1,48 @@
-from django.test import TestCase
+"""Tests of the ``profiles`` app."""
+import pytest
+from django.contrib.auth.models import User
+from django.urls import reverse
+from pytest_django.asserts import assertTemplateUsed
 
-# Create your tests here.
+from .models import Profile
+
+
+@pytest.fixture
+def profile_obj(db):
+    """Create one user and its profile in the test database."""
+    user = User.objects.create_user(username='alice', password='secret')
+    return Profile.objects.create(user=user, favorite_city='Paris')
+
+
+def test_profile_str(profile_obj):
+    assert str(profile_obj) == 'alice'
+
+
+def test_index_url():
+    assert reverse('profiles:index') == '/profiles/'
+
+
+def test_profile_url():
+    assert reverse('profiles:profile', kwargs={'username': 'alice'}) == '/profiles/alice/'
+
+def test_index_view(client, profile_obj):
+    response = client.get(reverse('profiles:index'))
+    assert response.status_code == 200
+    assertTemplateUsed(response, 'profiles/index.html')
+    assert 'alice' in response.content.decode()
+
+
+def test_profile_view(client, profile_obj):
+    url = reverse('profiles:profile', kwargs={'username': 'alice'})
+    response = client.get(url)
+    assert response.status_code == 200
+    assertTemplateUsed(response, 'profiles/profile.html')
+    content = response.content.decode()
+    assert 'alice' in content
+    assert 'Paris' in content
+
+
+def test_profile_view_unknown_user_returns_404(client, db):
+    response = client.get(reverse('profiles:profile', kwargs={'username': 'inconnu'}))
+    assert response.status_code == 404
+    assertTemplateUsed(response, '404.html')

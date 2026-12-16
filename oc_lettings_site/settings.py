@@ -1,3 +1,4 @@
+"""Django settings of the OC Lettings project."""
 import os
 
 from pathlib import Path

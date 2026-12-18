@@ -1,0 +1,9 @@
+.git
+.github
+venv
+.env
+staticfiles
+__pycache__
+*.pyc
+.coverage
+.pytest_cache

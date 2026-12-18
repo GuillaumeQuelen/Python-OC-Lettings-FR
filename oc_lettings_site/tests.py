@@ -14,10 +14,10 @@ def test_index_view(client):
     assert response.status_code == 200
     assertTemplateUsed(response, 'index.html')
 
+
 def test_trigger_error_returns_500_page(client):
     """The Sentry test view fails with the custom 500 page."""
     client.raise_request_exception = False
     response = client.get(reverse('sentry-debug'))
     assert response.status_code == 500
     assertTemplateUsed(response, '500.html')
-

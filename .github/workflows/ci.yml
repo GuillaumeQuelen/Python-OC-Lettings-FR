@@ -38,3 +38,16 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }}
             ${{ secrets.DOCKERHUB_USERNAME }}/oc-lettings:latest
+
+
+  deploy:
+    needs: containerize
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Render deployment
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          IMAGE: docker.io%2F${{ secrets.DOCKERHUB_USERNAME }}%2Foc-lettings%3A${{ github.sha }}
+        run: curl --fail --silent --show-error "${DEPLOY_HOOK}&imgURL=${IMAGE}"
+

@@ -128,7 +128,7 @@ Chaque job ne démarre que si le précédent a réussi. Sur une autre branche qu
 
 ### Prérequis
 
-Comptes sur GitHub, Docker Hub, Render et Sentry (et Read the Docs pour la documentation).
+Comptes sur GitHub, Docker Hub, Render, Sentry et Read the Docs pour la documentation.
 
 ### Variables d'environnement
 
@@ -202,7 +202,7 @@ La vue `/sentry-debug/` provoque volontairement une erreur pour vérifier que le
 ## Documentation
 
 La documentation (Sphinx) est dans le dossier `docs/` et publiée sur Read the
-Docs : *(ajouter le lien une fois le projet importé)*.
+Docs : https://oc-lettings-guillaume-quelen.readthedocs.io/en/latest/
 
 Pour la construire en local :
 

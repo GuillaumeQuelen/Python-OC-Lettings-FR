@@ -1,17 +1,17 @@
-.. OC Lettings documentation master file, created by
-   sphinx-quickstart on Mon Dec 21 18:38:53 2026.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+OC Lettings
+===========
 
-OC Lettings documentation
-=========================
-
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
-
+Documentation du site de location de vacances OC Lettings.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Contents:
+   :caption: Sommaire
 
+   description
+   installation
+   demarrage
+   technologies
+   base_de_donnees
+   interfaces
+   utilisation
+   deploiement

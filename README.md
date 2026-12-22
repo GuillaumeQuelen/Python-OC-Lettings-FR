@@ -98,11 +98,9 @@ select user_id, favorite_city from profiles_profile where favorite_city like 'B%
 .quit
 ```
 
-#### Panel d'administration
+#### Administration
 
 Aller sur `http://localhost:8000/admin` et se connecter avec le compte
-administrateur (utilisateur `admin` ; mot de passe : voir l'ancien README ou le
-demander au responsable du projet).
 
 ### Windows
 

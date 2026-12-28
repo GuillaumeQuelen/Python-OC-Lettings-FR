@@ -101,6 +101,7 @@ select user_id, favorite_city from profiles_profile where favorite_city like 'B%
 #### Administration
 
 Aller sur `http://localhost:8000/admin` et se connecter avec le compte
+administrateur. Les identifiants sont à demander au responsable du projet.
 
 ### Windows
 

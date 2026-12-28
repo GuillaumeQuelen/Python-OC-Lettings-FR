@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 def index(request):
     """Display the list of all profiles."""
-    profiles_list = Profile.objects.all()
+    profiles_list = Profile.objects.select_related('user')
     logger.info('Profiles list requested')
     context = {'profiles_list': profiles_list}
     return render(request, 'profiles/index.html', context)

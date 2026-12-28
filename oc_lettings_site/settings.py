@@ -25,7 +25,11 @@ SENTRY_DSN = os.environ.get('SENTRY_DSN')
 if SENTRY_DSN:
     sentry_sdk.init(
         dsn=SENTRY_DSN,
-        data_collection={'user_info': False},
+        data_collection={
+            'user_info': False,
+            'http_bodies': [],
+            'stack_frame_variables': {'mode': 'denylist'},
+        },
         integrations=[LoggingIntegration(level=logging.INFO, event_level=logging.ERROR)],
     )
 

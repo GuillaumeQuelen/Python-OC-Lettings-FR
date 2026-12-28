@@ -40,9 +40,9 @@ Configuration de Render
 
 Le service est de type *Web Service*, créé à partir d'une image existante
 (``docker.io/cclemfandango/oc-lettings``). Les variables d'environnement
-``SECRET_KEY``, ``DEBUG``, ``ALLOWED_HOSTS``, ``SENTRY_DSN`` et ``LOG_LEVEL``
-y sont saisies. Le déploiement automatique est désactivé : seul le workflow
-déclenche les déploiements.
+``SECRET_KEY``, ``DEBUG``, ``ALLOWED_HOSTS``, ``SENTRY_DSN``, ``LOG_LEVEL``,
+``HTTPS_ONLY`` et ``SECURE_HSTS_SECONDS`` y sont saisies. Le déploiement
+automatique est désactivé : seul le workflow déclenche les déploiements.
 
 Suivi des erreurs
 -----------------

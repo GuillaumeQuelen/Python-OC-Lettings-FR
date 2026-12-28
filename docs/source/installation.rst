@@ -52,6 +52,12 @@ n'est écrite dans le code.
    * - ``LOG_LEVEL``
      - niveau des journaux
      - ``INFO``
+   * - ``HTTPS_ONLY``
+     - force HTTPS et sécurise les cookies ; à mettre à ``True`` en production
+     - ``False``
+   * - ``SECURE_HSTS_SECONDS``
+     - durée du HSTS en secondes, utilisée si ``HTTPS_ONLY`` vaut ``True``
+     - ``0``
 
 Django ne lit pas lui-même le fichier ``.env``. Pour charger ses variables dans
 le terminal :

@@ -142,6 +142,8 @@ n'est dans le code.
 | `ALLOWED_HOSTS` | noms de domaine autorisés, séparés par des virgules | `localhost,127.0.0.1` |
 | `SENTRY_DSN` | adresse du projet Sentry ; sans elle, Sentry est désactivé | aucune |
 | `LOG_LEVEL` | niveau des journaux | `INFO` |
+| `HTTPS_ONLY` | force HTTPS et sécurise les cookies ; à mettre à `True` en production | `False` |
+| `SECURE_HSTS_SECONDS` | durée du HSTS en secondes, utilisée si `HTTPS_ONLY` vaut `True` | `0` |
 
 En local, ces variables peuvent être placées dans un fichier `.env` (ignoré par
 Git), chargé avec `set -a; source .env; set +a`. En production, elles sont
@@ -173,8 +175,8 @@ Le site est alors disponible sur http://localhost:8000/.
 
 1. *New → Web Service → Existing Image*, avec l'image `docker.io/cclemfandango/oc-lettings:latest`.
 2. Saisir les variables d'environnement (`SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`,
-   `SENTRY_DSN`, `LOG_LEVEL`). `ALLOWED_HOSTS` doit contenir l'adresse exacte du
-   service, sans `https://`.
+   `SENTRY_DSN`, `LOG_LEVEL`, `HTTPS_ONLY`, `SECURE_HSTS_SECONDS`). `ALLOWED_HOSTS`
+   doit contenir l'adresse exacte du service, sans `https://`.
 3. Désactiver le déploiement automatique : seul le workflow déclenche les déploiements.
 4. Copier le *deploy hook* (*Settings → Deploy*) dans le secret GitHub `RENDER_DEPLOY_HOOK_URL`.
 

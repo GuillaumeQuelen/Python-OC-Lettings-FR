@@ -12,4 +12,4 @@ COPY . .
 RUN python manage.py collectstatic --noinput
 
 EXPOSE 8000
-CMD ["sh", "-c", "gunicorn oc_lettings_site.wsgi --bind 0.0.0.0:${PORT:-8000}"]
+CMD ["sh", "-c", "exec gunicorn oc_lettings_site.wsgi --bind 0.0.0.0:${PORT:-8000}"]

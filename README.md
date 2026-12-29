@@ -184,8 +184,8 @@ Le site est alors disponible sur http://localhost:8000/.
 ### Sentry
 
 Créer un projet Django dans Sentry et copier son DSN dans la variable `SENTRY_DSN`.
-La vue `/sentry-debug/` provoque volontairement une erreur pour vérifier que les
-événements arrivent.
+La vue `/sentry-debug/`, réservée aux administrateurs, provoque volontairement
+une erreur pour vérifier que les événements arrivent.
 
 ### Déployer une modification
 

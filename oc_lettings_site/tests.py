@@ -15,9 +15,16 @@ def test_index_view(client):
     assertTemplateUsed(response, 'index.html')
 
 
-def test_trigger_error_returns_500_page(client):
+def test_trigger_error_returns_500_page(admin_client):
     """The Sentry test view fails with the custom 500 page."""
-    client.raise_request_exception = False
-    response = client.get(reverse('sentry-debug'))
+    admin_client.raise_request_exception = False
+    response = admin_client.get(reverse('sentry-debug'))
     assert response.status_code == 500
     assertTemplateUsed(response, '500.html')
+
+
+def test_trigger_error_is_reserved_to_staff(client, db):
+    """An anonymous visitor is sent to the admin login page."""
+    response = client.get(reverse('sentry-debug'))
+    assert response.status_code == 302
+    assert '/admin/login/' in response.url

@@ -1,6 +1,7 @@
 """Views of the ``profiles`` app."""
 import logging
 
+from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import render
 
@@ -8,10 +9,14 @@ from .models import Profile
 
 logger = logging.getLogger(__name__)
 
+PROFILES_PER_PAGE = 10
+
 
 def index(request):
     """Display the list of all profiles."""
-    profiles_list = Profile.objects.select_related('user')
+    profiles = Profile.objects.select_related('user').order_by('id')
+    paginator = Paginator(profiles, PROFILES_PER_PAGE)
+    profiles_list = paginator.get_page(request.GET.get('page'))
     logger.info('Profiles list requested')
     context = {'profiles_list': profiles_list}
     return render(request, 'profiles/index.html', context)

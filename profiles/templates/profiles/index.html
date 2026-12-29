@@ -22,6 +22,7 @@
                         </li>
                     {% endfor %}
                 </ul>
+                {% include "pagination.html" with page=profiles_list %}
             {% else %}
                 <p>No profiles are available.</p>
             {% endif %}

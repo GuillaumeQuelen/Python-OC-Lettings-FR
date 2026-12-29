@@ -24,6 +24,7 @@
                         </li>
                     {% endfor %}
                 </ul>
+                {% include "pagination.html" with page=lettings_list %}
             {% else %}
                 <p>No lettings are available.</p>
             {% endif %}

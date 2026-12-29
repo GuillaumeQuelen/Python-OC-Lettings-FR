@@ -53,3 +53,11 @@ def test_profile_view_unknown_user_returns_404(client, db):
     response = client.get(reverse('profiles:profile', kwargs={'username': 'inconnu'}))
     assert response.status_code == 404
     assertTemplateUsed(response, '404.html')
+
+
+def test_index_view_uses_one_query(client, profile_obj, django_assert_num_queries):
+    """The profiles list loads the users with a single query."""
+    bob = User.objects.create_user(username='bob', password='secret')
+    Profile.objects.create(user=bob)
+    with django_assert_num_queries(1):
+        client.get(reverse('profiles:index'))

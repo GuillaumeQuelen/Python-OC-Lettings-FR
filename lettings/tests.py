@@ -58,3 +58,20 @@ def test_letting_view_unknown_id_returns_404(client, db):
     response = client.get(reverse('lettings:letting', kwargs={'letting_id': 999}))
     assert response.status_code == 404
     assertTemplateUsed(response, '404.html')
+
+
+def test_index_view_is_paginated(client, db):
+    """The eleventh letting is on the second page only."""
+    for number in range(1, 12):
+        address = Address.objects.create(
+            number=number, street='Main Street', city='Albany',
+            state='NY', zip_code=12207, country_iso_code='USA',
+        )
+        Letting.objects.create(title=f'Letting n{number}.', address=address)
+    url = reverse('lettings:index')
+    first_page = client.get(url).content.decode()
+    second_page = client.get(url, {'page': 2}).content.decode()
+    assert 'Letting n10.' in first_page
+    assert 'Letting n11.' not in first_page
+    assert 'Letting n10.' not in second_page
+    assert 'Letting n11.' in second_page

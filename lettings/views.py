@@ -1,17 +1,20 @@
 """Views of the ``lettings`` app."""
 import logging
-
 from django.http import Http404
 from django.shortcuts import render
-
+from django.core.paginator import Paginator
 from .models import Letting
+
+
+LETTINGS_PER_PAGE = 10
 
 logger = logging.getLogger(__name__)
 
 
 def index(request):
     """Display the list of all lettings."""
-    lettings_list = Letting.objects.all()
+    paginator = Paginator(Letting.objects.order_by('id'), LETTINGS_PER_PAGE)
+    lettings_list = paginator.get_page(request.GET.get('page'))
     logger.info('Lettings list requested')
     context = {'lettings_list': lettings_list}
     return render(request, 'lettings/index.html', context)

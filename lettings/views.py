@@ -1,14 +1,15 @@
 """Views of the ``lettings`` app."""
 import logging
+
+from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import render
-from django.core.paginator import Paginator
+
 from .models import Letting
 
+logger = logging.getLogger(__name__)
 
 LETTINGS_PER_PAGE = 10
-
-logger = logging.getLogger(__name__)
 
 
 def index(request):

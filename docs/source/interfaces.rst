@@ -22,7 +22,7 @@ URLs du site
    * - ``/admin/``
      - interface d'administration
    * - ``/sentry-debug/``
-     - vue qui provoque volontairement une erreur, pour tester Sentry
+     - vue réservée aux administrateurs, qui provoque une erreur pour tester Sentry
 
 Une adresse qui n'existe pas affiche la page 404 personnalisée, et une erreur du
 serveur affiche la page 500.

@@ -81,6 +81,31 @@ pytest --cov
 
 La couverture doit rester supérieure à 80 %.
 
+#### Test fonctionnel et test de charge
+
+Ces deux tests se lancent à la main : ils ne font pas partie du pipeline. Le
+premier demande Google Chrome.
+
+```bash
+pip install --requirement requirements-dev.txt
+pytest tests/functional/test_navigation.py
+```
+
+Pour le test de charge, lancer le site dans un premier terminal :
+
+```bash
+python manage.py collectstatic --noinput
+gunicorn oc_lettings_site.wsgi
+```
+
+Puis, dans un second :
+
+```bash
+locust -f tests/performance/locustfile.py --host http://localhost:8000 --headless --users 6 --spawn-rate 2 --run-time 30s
+```
+
+Viser uniquement le site local, jamais le site en production.
+
 #### Base de données
 
 ```bash
@@ -184,8 +209,8 @@ Le site est alors disponible sur http://localhost:8000/.
 ### Sentry
 
 Créer un projet Django dans Sentry et copier son DSN dans la variable `SENTRY_DSN`.
-La vue `/sentry-debug/` provoque volontairement une erreur pour vérifier que les
-événements arrivent.
+La vue `/sentry-debug/`, réservée aux administrateurs, provoque volontairement
+une erreur pour vérifier que les événements arrivent.
 
 ### Déployer une modification
 
